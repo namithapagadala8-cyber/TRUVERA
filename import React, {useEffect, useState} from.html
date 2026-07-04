@@ -1,0 +1,18 @@
+import React, {useEffect, useState} from "react";
+
+export default function App() { 
+ const [data, setData] = useState([]);
+ useEffect(() => { 
+ fetch("https://api.covid19india.org/data.json") 
+ .then(res => res.json()) 
+ .then(d => setData(d.statewise || []));
+ }, []);
+ return ( 
+ <div> 
+ <h2>CoWIN Dashboard</h2> 
+ {data.slice(0,5).map(s => ( 
+ <p key={s.state}>{s.state}: {s.confirmed}</p> 
+ ))} 
+ </div> 
+ );
+}
